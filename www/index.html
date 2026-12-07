@@ -1,11 +1,268 @@
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0">
-    <meta http-equiv="Refresh" content="0; url='https://example.com/'" />
-    <script>window.location.replace("https://example.com/");</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AMZ APK BUILDER</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d1b;color:white;font-family:Arial}
+header{padding:25px;text-align:center;background:linear-gradient(130deg,#0647a5,#7716c5);border-radius:0 0 25px 25px}
+header h1{color:#65ddff;margin:0}
+.container{max-width:750px;margin:auto;padding:15px}
+.card{background:#121e35;border:1px solid #294b75;border-radius:17px;padding:16px;margin:14px 0}
+h3{color:#60dcff}
+textarea,input,select{width:100%;padding:13px;background:#071326;color:white;border:1px solid #34527c;border-radius:10px;margin:7px 0}
+button{width:100%;padding:13px;border:0;border-radius:11px;color:white;background:linear-gradient(100deg,#087cff,#8c27ed);font-weight:bold;margin:6px 0}
+button:disabled{opacity:.5}
+.api{background:#09152b;padding:13px;border-radius:12px;margin:12px 0}
+a{color:#64dcff}
+.editor{position:relative;background:#1d1f21;border-radius:12px;overflow:hidden}
+.editor pre{margin:0!important;height:350px;overflow:auto!important;padding:15px!important;font-size:12px!important;tab-size:2}
+.editor textarea{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:15px;border:0;background:transparent;color:transparent;caret-color:white;resize:none;font-family:monospace;font-size:12px;line-height:1.5;white-space:pre;overflow:auto;tab-size:2}
+.editor textarea::selection{background:#345}
+iframe{width:100%;height:350px;background:white;border:0;border-radius:12px}
+.small{font-size:11px;color:#9bb3d5}
+#status{color:#65dcff;font-size:12px}
+</style>
 </head>
-<body style="margin:0;padding:0;background-color:#ffffff;display:flex;justify-content:center;align-items:center;height:100vh;font-family:sans-serif;">
-    Redirecting...
+<body>
+
+<header>
+<h1>👑 AMZ APK BUILDER</h1>
+<p>AI APPLICATION GENERATOR</p>
+<b>GEMINI • CHATGPT • GROK</b>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h3>🤖 AI GENERATOR</h3>
+<textarea id="prompt" rows="5" placeholder="Contoh: Buat aplikasi kamera 3D warna biru..."></textarea>
+<select id="provider">
+<option value="gemini">💎 Gemini AI</option>
+<option value="openai">🧠 ChatGPT AI</option>
+<option value="grok">🚀 Grok AI</option>
+</select>
+<button onclick="generate()">✨ GENERATE APLIKASI</button>
+<p id="status">● AI SIAP DIGUNAKAN</p>
+</div>
+
+<div class="card">
+<h3>🔑 API KEY CENTER</h3>
+
+<div class="api">
+<h3>💎 GEMINI AI</h3>
+<a href="https://aistudio.google.com/apikey" target="_blank">Google AI Studio</a><br>
+<a href="https://console.cloud.google.com/apis/credentials" target="_blank">Google Cloud Console</a>
+<input id="gemini" type="password" placeholder="Gemini API Key">
+</div>
+
+<div class="api">
+<h3>🧠 CHATGPT AI</h3>
+<a href="https://platform.openai.com/api-keys" target="_blank">OpenAI API Keys</a>
+<input id="openai" type="password" placeholder="OpenAI API Key">
+</div>
+
+<div class="api">
+<h3>🚀 GROK AI</h3>
+<a href="https://console.x.ai/" target="_blank">xAI Console</a>
+<input id="grok" type="password" placeholder="Grok API Key">
+</div>
+
+<button onclick="saveKeys()">💾 SIMPAN API KEY</button>
+<button onclick="testAPI()">🔌 TES KONEKSI AI</button>
+<p class="small">API Key disimpan di browser perangkat ini. Jangan bagikan aplikasi dengan key pribadi tertanam.</p>
+</div>
+
+<div class="card">
+<h3>💻 CODE EDITOR</h3>
+<p class="small">HTML 🔴 • CSS 🟣 • JavaScript 🟡</p>
+
+<div class="editor">
+<pre aria-hidden="true"><code id="colored" class="language-html"></code></pre>
+<textarea id="editor" spellcheck="false" oninput="highlight()" placeholder="Kode aplikasi akan muncul di sini..."></textarea>
+</div>
+
+<button onclick="copyCode()">📋 COPY CODE</button>
+<button onclick="downloadCode()">📥 DOWNLOAD HTML</button>
+</div>
+
+<div class="card">
+<h3>📱 APP PREVIEW</h3>
+<iframe id="preview" sandbox="allow-scripts allow-forms"></iframe>
+<button onclick="showPreview()">👁️ LIHAT PREVIEW</button>
+</div>
+
+<div class="card">
+<h3>🔧 AI AUTO FIX</h3>
+<button onclick="autoFix()">PERBAIKI KODE DENGAN AI</button>
+</div>
+
+<div class="card">
+<h3>📦 APK BUILD CENTER</h3>
+<button onclick="buildAPK()">BUILD APK</button>
+<p id="buildstatus" class="small">Backend Android Gradle belum terhubung.</p>
+</div>
+
+<div class="card">
+<h3>📁 PROJECT MANAGER</h3>
+<button onclick="saveProject()">💾 SIMPAN PROJECT</button>
+<button onclick="loadProject()">📂 BUKA PROJECT</button>
+<button onclick="newProject()">🆕 PROJECT BARU</button>
+</div>
+
+</div>
+
+<script>
+const MODEL="gemini-3.5-flash-lite";
+
+function saveKeys(){
+["gemini","openai","grok"].forEach(id=>{
+localStorage.setItem("amz_"+id,document.getElementById(id).value);
+});
+alert("API Key tersimpan!");
+}
+
+function getKey(provider){
+return document.getElementById(provider).value ||
+localStorage.getItem("amz_"+provider)||"";
+}
+
+async function callAI(prompt,provider){
+let key=getKey(provider);
+if(!key)throw Error("API Key belum dimasukkan!");
+
+let url,headers,body;
+
+if(provider==="gemini"){
+url="https://generativelanguage.googleapis.com/v1beta/models/"+MODEL+":generateContent";
+headers={"Content-Type":"application/json","x-goog-api-key":key};
+body={contents:[{parts:[{text:prompt}]}]};
+}
+else if(provider==="openai"){
+url="https://api.openai.com/v1/chat/completions";
+headers={"Content-Type":"application/json","Authorization":"Bearer "+key};
+body={model:"gpt-4o-mini",messages:[{role:"user",content:prompt}]};
+}
+else{
+url="https://api.x.ai/v1/chat/completions";
+headers={"Content-Type":"application/json","Authorization":"Bearer "+key};
+body={model:"grok-3-mini",messages:[{role:"user",content:prompt}]};
+}
+
+let r=await fetch(url,{method:"POST",headers,body:JSON.stringify(body)});
+let d=await r.json();
+
+if(!r.ok)throw Error(d.error?.message||"Koneksi AI gagal");
+
+if(provider==="gemini")
+return d.candidates[0].content.parts.map(x=>x.text||"").join("");
+
+return d.choices[0].message.content;
+}
+
+function cleanCode(code){
+return code.replace(/^```(?:html)?\s*/i,"").replace(/\s*```$/,"").trim();
+}
+
+async function generate(){
+let p=document.getElementById("prompt").value;
+let provider=document.getElementById("provider").value;
+if(!p)return alert("Masukkan perintah aplikasi!");
+
+try{
+status.innerText="AI SEDANG MEMBUAT APLIKASI...";
+let result=await callAI(
+"Kamu developer profesional. Buat satu file HTML lengkap, responsif dan berfungsi berdasarkan permintaan ini: "+p+". Berikan hanya kode HTML tanpa markdown.",
+provider);
+editor.value=cleanCode(result);
+highlight();
+status.innerText="APLIKASI BERHASIL DIBUAT ✓";
+}catch(e){status.innerText="ERROR: "+e.message}
+}
+
+function highlight(){
+let code=editor.value;
+colored.textContent=code;
+Prism.highlightElement(colored);
+}
+
+function showPreview(){
+preview.srcdoc=editor.value;
+}
+
+function copyCode(){
+navigator.clipboard.writeText(editor.value)
+.then(()=>alert("Kode berhasil disalin!"))
+.catch(()=>alert("Tidak dapat menyalin kode."));
+}
+
+function downloadCode(){
+let blob=new Blob([editor.value],{type:"text/html"});
+let a=document.createElement("a");
+a.href=URL.createObjectURL(blob);
+a.download="AMZ-APP.html";
+a.click();
+URL.revokeObjectURL(a.href);
+}
+
+async function autoFix(){
+if(!editor.value)return alert("Belum ada kode!");
+try{
+status.innerText="AI MEMPERBAIKI KODE...";
+let result=await callAI(
+"Perbaiki error kode HTML berikut. Pertahankan semua fitur dan desain. Keluarkan kode HTML lengkap saja:\n"+editor.value,
+provider.value);
+editor.value=cleanCode(result);
+highlight();
+status.innerText="AUTO FIX SELESAI ✓";
+}catch(e){status.innerText=e.message}
+}
+
+async function testAPI(){
+let p=provider.value;
+try{
+status.innerText="MENGUJI KONEKSI "+p.toUpperCase()+"...";
+let result=await callAI("Balas hanya dengan kata BERHASIL.",p);
+status.innerText="KONEKSI BERHASIL ✓";
+}catch(e){status.innerText="GAGAL: "+e.message}
+}
+
+function saveProject(){
+localStorage.setItem("amz_project",editor.value);
+alert("Project tersimpan!");
+}
+
+function loadProject(){
+let c=localStorage.getItem("amz_project");
+if(!c)return alert("Belum ada project!");
+editor.value=c;
+highlight();
+}
+
+function newProject(){
+if(!confirm("Buat project baru?"))return;
+editor.value="";
+highlight();
+prompt.value="";
+}
+
+function buildAPK(){
+buildstatus.innerText="Build APK membutuhkan backend Android Gradle. Belum tersedia.";
+}
+
+["gemini","openai","grok"].forEach(id=>{
+document.getElementById(id).value=localStorage.getItem("amz_"+id)||"";
+});
+</script>
+
 </body>
 </html>
